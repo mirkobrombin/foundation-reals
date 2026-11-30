@@ -7,6 +7,7 @@ extern c fn floorNative(value f64) f64 as reals_floor
 extern c fn roundedNative(value f64) f64 as reals_rounded
 extern c fn fixedNative(value f64, decimals u32) String as reals_fixed
 extern c fn shortestNative(value f64) String as reals_shortest
+extern c fn expNative(value f64) f64 as reals_exp
 
 // Returns a number without its sign.
 fn Abs(value f64) f64 {
@@ -71,4 +72,9 @@ fn Fixed(value f64, decimals u32) String {
 // is infinite or not a number gives an empty text.
 fn Shortest(value f64) String {
     shortestNative(value)
+}
+
+// Returns e raised to a power.
+fn Exp(power f64) f64 {
+    expNative(power)
 }

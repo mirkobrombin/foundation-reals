@@ -1,9 +1,10 @@
 format foundation.package/v1
 name reals
-version 0.1.0
+version 0.1.1
 language 1
 fcs strict
 source src
 test_source tests
 native_source native/reals.c target linux
-foreign c reals-native 0.1.0 path native abi c/v1
+native_link m target linux
+foreign c reals-native 0.1.1 path native abi c/v1

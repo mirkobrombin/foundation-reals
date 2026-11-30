@@ -40,3 +40,9 @@ test "a number is written with fixed digits or with the fewest" {
     expect(Shortest(123456789012345680000.0) == "123456789012345680000")
     expect(Shortest(53.63636363636363) == "53.63636363636363")
 }
+
+test "e is raised to a power" {
+    expect(Exp(0.0) == 1.0)
+    expect(Abs(Exp(1.0) - 2.718281828459045) < 0.000000000000001)
+    expect(Exp(-745.2) == 0.0 || Exp(-745.2) < 0.0000000001)
+}

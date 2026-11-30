@@ -1,3 +1,4 @@
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -192,4 +193,8 @@ fdn_string reals_shortest(double value) {
         return fdn_string_static("", 0);
     }
     return owned_text(out, length);
+}
+
+double reals_exp(double value) {
+    return exp(value);
 }

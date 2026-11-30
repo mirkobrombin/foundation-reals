@@ -7,6 +7,7 @@ bounds, conversions to and from whole numbers, and writing a number as text.
   integer.
 - `Of` and `OfUnsigned` turn an integer into a real number.
 - `Abs`, `Smaller`, `Larger` and `Clamped` cover signs and bounds.
+- `Exp` raises e to a power.
 - `Fixed` writes a number with a set count of digits after the point; `Shortest` writes the
   fewest digits that read back as the same number, as JSON carries it.
 
