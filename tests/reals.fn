@@ -1,0 +1,42 @@
+package reals
+
+test "rounding sends a half away from zero" {
+    expect(Rounded(2.5) == 3.0)
+    expect(Rounded(-2.5) == -3.0)
+    expect(Rounded(2.4) == 2.0)
+    expect(Rounded(-0.4) == 0.0)
+    expect(Floor(-0.5) == -1.0)
+    expect(Floor(7.9) == 7.0)
+}
+
+test "a real number gives its whole part and takes one back" {
+    expect(Whole(3.99) == 3)
+    expect(Whole(-3.99) == -3)
+    expect(Whole(1e30) == 9223372036854775807)
+    expect(Of(-12) == -12.0)
+    expect(OfUnsigned(4000000000) == 4000000000.0)
+}
+
+test "bounds keep a number in its range" {
+    expect(Abs(-1.5) == 1.5)
+    expect(Smaller(1.0, 2.0) == 1.0)
+    expect(Larger(1.0, 2.0) == 2.0)
+    expect(Clamped(120.0, 0.0, 100.0) == 100.0)
+    expect(Clamped(-3.0, 0.0, 100.0) == 0.0)
+}
+
+test "a number is written with fixed digits or with the fewest" {
+    expect(Fixed(12.345, 0) == "12")
+    expect(Fixed(12.345, 2) == "12.35" || Fixed(12.345, 2) == "12.34")
+    expect(Fixed(0.5, 1) == "0.5")
+    expect(Shortest(0.1) == "0.1")
+    expect(Shortest(97.5) == "97.5")
+    expect(Shortest(100.0) == "100")
+    expect(Shortest(0.0) == "0")
+    expect(Shortest(-1.25) == "-1.25")
+    expect(Shortest(0.000001) == "0.000001")
+    expect(Shortest(0.0000001) == "1e-07")
+    expect(Shortest(1e21) == "1e+21")
+    expect(Shortest(123456789012345680000.0) == "123456789012345680000")
+    expect(Shortest(53.63636363636363) == "53.63636363636363")
+}

@@ -1,0 +1,74 @@
+package reals
+
+extern c fn wholeNative(value f64) i64 as reals_whole
+extern c fn ofNative(value i64) f64 as reals_of
+extern c fn ofUnsignedNative(value u64) f64 as reals_of_unsigned
+extern c fn floorNative(value f64) f64 as reals_floor
+extern c fn roundedNative(value f64) f64 as reals_rounded
+extern c fn fixedNative(value f64, decimals u32) String as reals_fixed
+extern c fn shortestNative(value f64) String as reals_shortest
+
+// Returns a number without its sign.
+fn Abs(value f64) f64 {
+    if value < 0.0 return 0.0 - value
+    value
+}
+
+// Returns the smaller of two numbers.
+fn Smaller(left f64, right f64) f64 {
+    if right < left return right
+    left
+}
+
+// Returns the larger of two numbers.
+fn Larger(left f64, right f64) f64 {
+    if right > left return right
+    left
+}
+
+// Returns a number kept between two bounds.
+fn Clamped(value f64, low f64, high f64) f64 {
+    Larger(low, Smaller(high, value))
+}
+
+// Returns the nearest whole number, a half going away from zero.
+fn Rounded(value f64) f64 {
+    roundedNative(value)
+}
+
+// Returns the largest whole number that is not above the value.
+fn Floor(value f64) f64 {
+    floorNative(value)
+}
+
+// Returns the whole part of a number, what follows the point dropped. A
+// number too large for 64 bits gives the nearest one that fits, and one
+// that is not a number gives 0.
+fn Whole(value f64) i64 {
+    wholeNative(value)
+}
+
+// Returns a whole number as a real one. Past 2 to the 53rd it is the
+// nearest real number, not the same one.
+fn Of(value i64) f64 {
+    ofNative(value)
+}
+
+// Returns an unsigned whole number as a real one, with the same limit as
+// `Of`.
+fn OfUnsigned(value u64) f64 {
+    ofUnsignedNative(value)
+}
+
+// Writes a number with a fixed count of digits after the point, at most
+// 17. A number that is infinite or not a number gives an empty text.
+fn Fixed(value f64, decimals u32) String {
+    fixedNative(value, decimals)
+}
+
+// Writes a number with the fewest digits that read back as the same
+// number, the way JSON carries it: `0.1`, `97.5`, `1e+21`. A number that
+// is infinite or not a number gives an empty text.
+fn Shortest(value f64) String {
+    shortestNative(value)
+}

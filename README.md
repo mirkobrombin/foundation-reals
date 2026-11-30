@@ -1,0 +1,29 @@
+# reals
+
+Arithmetic on real numbers that Foundation programs need next to the language's own: rounding,
+bounds, conversions to and from whole numbers, and writing a number as text.
+
+- `Rounded` and `Floor` give whole values; `Whole` drops what follows the point and returns an
+  integer.
+- `Of` and `OfUnsigned` turn an integer into a real number.
+- `Abs`, `Smaller`, `Larger` and `Clamped` cover signs and bounds.
+- `Fixed` writes a number with a set count of digits after the point; `Shortest` writes the
+  fewest digits that read back as the same number, as JSON carries it.
+
+## Use
+
+```
+dependency reals ^0.1.0 registry foundation
+```
+
+```foundation
+import reals
+
+fn percentage(now f64, full f64) String {
+    reals.Fixed(reals.Clamped(now / full * 100.0, 0.0, 100.0), 0)
+}
+```
+
+## License
+
+MIT OR Apache-2.0.
