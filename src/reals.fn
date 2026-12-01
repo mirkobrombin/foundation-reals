@@ -13,6 +13,11 @@ extern c fn sqrtNative(value f64) f64 as reals_sqrt
 extern c fn bitsNative(value f64) u64 as reals_bits
 extern c fn fromBitsNative(bits u64) f64 as reals_from_bits
 extern c fn generalNative(value f64, digits u32) String as reals_general
+extern c fn scanNative(
+    value String,
+    &used u64,
+    &overflow u32
+) f64 as reals_scan
 
 // Returns a number without its sign.
 fn Abs(value f64) f64 {
@@ -110,4 +115,24 @@ fn FromBits(bits u64) f64 {
 // numbers, `inf` and `nan` as they are. The point is always `.`.
 fn General(value f64, digits u32) String {
     generalNative(value, digits)
+}
+
+// What Scan read.
+struct Scanned {
+    // Holds the number read, 0 when none was.
+    Value f64
+    // Counts the bytes the number took, 0 when there was none.
+    Used u64
+    // Tells that the number was too large for binary64.
+    Overflow bool
+}
+
+// Reads the number at the start of a text as C's `strtod` does in the C
+// locale: leading spaces, a sign, decimal or hexadecimal digits with a
+// point and an exponent, `inf`, `infinity` and `nan`.
+fn Scan(value String) Scanned {
+    var used u64 = 0
+    var overflow u32 = 0
+    const number = scanNative(value, &used, &overflow)
+    Scanned { Value = number Used = used Overflow = overflow != 0 }
 }

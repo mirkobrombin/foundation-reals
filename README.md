@@ -10,6 +10,8 @@ bounds, conversions to and from whole numbers, and writing a number as text.
 - `Exp` raises e to a power, `Log` is its inverse, and `Sqrt` takes the square root.
 - `Bits` and `FromBits` convert between a number and its IEEE 754 bits, as binary formats
   store it.
+- `Scan` reads the number at the start of a text as C's `strtod` does in the C locale, and
+  tells how many bytes it took.
 - `General` writes a number as C's `%.*g` does, with a point whatever the locale.
 - `Fixed` writes a number with a set count of digits after the point; `Shortest` writes the
   fewest digits that read back as the same number, as JSON carries it.

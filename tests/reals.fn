@@ -69,3 +69,13 @@ test "general writes as printf does" {
     expect(General(-0.0, 17) == "-0")
     expect(General(Exp(1000.0), 17) == "inf")
 }
+
+test "scan stops where the number ends" {
+    const half = Scan("-.5x")
+    expect(half.Value == -0.5 && half.Used == 3 && !half.Overflow)
+    expect(Scan("5.").Used == 2)
+    expect(Scan("0x10").Value == 16.0)
+    expect(Scan("1e").Used == 1)
+    expect(Scan("abc").Used == 0)
+    expect(Scan("1e999").Overflow)
+}

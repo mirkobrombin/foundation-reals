@@ -1,3 +1,5 @@
+#define _GNU_SOURCE
+#include <errno.h>
 #include <locale.h>
 #include <math.h>
 #include <stdint.h>
@@ -247,4 +249,26 @@ fdn_string reals_general(double value, uint32_t digits) {
         }
     }
     return owned_text(out, length);
+}
+
+double reals_scan(const fdn_string *value, uint64_t *used, uint32_t *overflow) {
+    static locale_t plain = (locale_t)0;
+    char *copy = malloc(value->length + 1);
+    *used = 0;
+    *overflow = 0;
+    if (copy == NULL) {
+        return 0.0;
+    }
+    memcpy(copy, value->data, value->length);
+    copy[value->length] = 0;
+    if (plain == (locale_t)0) {
+        plain = newlocale(LC_ALL_MASK, "C", (locale_t)0);
+    }
+    char *end = copy;
+    errno = 0;
+    double result = plain != (locale_t)0 ? strtod_l(copy, &end, plain) : strtod(copy, &end);
+    *overflow = errno == ERANGE && result != 0.0;
+    *used = (uint64_t)(end - copy);
+    free(copy);
+    return result;
 }
