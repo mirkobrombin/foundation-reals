@@ -1,3 +1,4 @@
+#include <locale.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -205,4 +206,45 @@ double reals_log(double value) {
 
 double reals_sqrt(double value) {
     return sqrt(value);
+}
+
+uint64_t reals_bits(double value) {
+    uint64_t bits;
+    memcpy(&bits, &value, sizeof bits);
+    return bits;
+}
+
+double reals_from_bits(uint64_t bits) {
+    double value;
+    memcpy(&value, &bits, sizeof value);
+    return value;
+}
+
+fdn_string reals_general(double value, uint32_t digits) {
+    char out[64];
+    if (digits > 17) {
+        digits = 17;
+    }
+    int length = snprintf(out, sizeof out, "%.*g", (int)digits, value);
+    if (length < 0 || (size_t)length >= sizeof out) {
+        return fdn_string_static("", 0);
+    }
+    const char *point = localeconv()->decimal_point;
+    size_t width = strlen(point);
+    if (width == 1 && point[0] != '.') {
+        for (int at = 0; at < length; at++) {
+            if (out[at] == point[0]) {
+                out[at] = '.';
+            }
+        }
+    }
+    if (width > 1) {
+        char *found = strstr(out, point);
+        if (found != NULL) {
+            *found = '.';
+            memmove(found + 1, found + width, (size_t)length - (size_t)(found - out) - width + 1);
+            length -= (int)width - 1;
+        }
+    }
+    return owned_text(out, length);
 }

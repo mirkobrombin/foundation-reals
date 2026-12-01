@@ -10,6 +10,9 @@ extern c fn shortestNative(value f64) String as reals_shortest
 extern c fn expNative(value f64) f64 as reals_exp
 extern c fn logNative(value f64) f64 as reals_log
 extern c fn sqrtNative(value f64) f64 as reals_sqrt
+extern c fn bitsNative(value f64) u64 as reals_bits
+extern c fn fromBitsNative(bits u64) f64 as reals_from_bits
+extern c fn generalNative(value f64, digits u32) String as reals_general
 
 // Returns a number without its sign.
 fn Abs(value f64) f64 {
@@ -90,4 +93,21 @@ fn Log(value f64) f64 {
 // Returns the square root; not a number below 0.
 fn Sqrt(value f64) f64 {
     sqrtNative(value)
+}
+
+// Returns the IEEE 754 binary64 bits of a number.
+fn Bits(value f64) u64 {
+    bitsNative(value)
+}
+
+// Returns the number IEEE 754 binary64 bits stand for.
+fn FromBits(bits u64) f64 {
+    fromBitsNative(bits)
+}
+
+// Writes a number as C's `%.*g` writes it with `digits` significant digits,
+// at most 17: trailing zeros dropped, an exponent for very large or small
+// numbers, `inf` and `nan` as they are. The point is always `.`.
+fn General(value f64, digits u32) String {
+    generalNative(value, digits)
 }

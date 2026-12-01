@@ -54,3 +54,18 @@ test "the logarithm undoes the power and roots are squared back" {
     expect(Abs(Sqrt(2.0) * Sqrt(2.0) - 2.0) < 0.000000000000001)
     expect(Sqrt(0.0) == 0.0)
 }
+
+test "bits go both ways" {
+    expect(Bits(1.5) == 4609434218613702656)
+    expect(FromBits(4609434218613702656) == 1.5)
+    expect(Bits(FromBits(9221120237041090560)) == 9221120237041090560)
+}
+
+test "general writes as printf does" {
+    expect(General(1.5, 17) == "1.5")
+    expect(General(1000.0, 17) == "1000")
+    expect(General(0.1, 17) == "0.10000000000000001")
+    expect(General(1e300, 17) == "1.0000000000000001e+300")
+    expect(General(-0.0, 17) == "-0")
+    expect(General(Exp(1000.0), 17) == "inf")
+}
