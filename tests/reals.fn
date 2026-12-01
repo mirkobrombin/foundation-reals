@@ -46,3 +46,11 @@ test "e is raised to a power" {
     expect(Abs(Exp(1.0) - 2.718281828459045) < 0.000000000000001)
     expect(Exp(-745.2) == 0.0 || Exp(-745.2) < 0.0000000001)
 }
+
+test "the logarithm undoes the power and roots are squared back" {
+    expect(Log(1.0) == 0.0)
+    expect(Abs(Log(Exp(2.5)) - 2.5) < 0.000000000000001)
+    expect(Sqrt(16.0) == 4.0)
+    expect(Abs(Sqrt(2.0) * Sqrt(2.0) - 2.0) < 0.000000000000001)
+    expect(Sqrt(0.0) == 0.0)
+}

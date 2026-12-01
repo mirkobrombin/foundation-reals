@@ -8,6 +8,8 @@ extern c fn roundedNative(value f64) f64 as reals_rounded
 extern c fn fixedNative(value f64, decimals u32) String as reals_fixed
 extern c fn shortestNative(value f64) String as reals_shortest
 extern c fn expNative(value f64) f64 as reals_exp
+extern c fn logNative(value f64) f64 as reals_log
+extern c fn sqrtNative(value f64) f64 as reals_sqrt
 
 // Returns a number without its sign.
 fn Abs(value f64) f64 {
@@ -77,4 +79,15 @@ fn Shortest(value f64) String {
 // Returns e raised to a power.
 fn Exp(power f64) f64 {
     expNative(power)
+}
+
+// Returns the natural logarithm: negative infinity for 0, and not a number
+// below 0.
+fn Log(value f64) f64 {
+    logNative(value)
+}
+
+// Returns the square root; not a number below 0.
+fn Sqrt(value f64) f64 {
+    sqrtNative(value)
 }

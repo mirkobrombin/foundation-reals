@@ -198,3 +198,11 @@ fdn_string reals_shortest(double value) {
 double reals_exp(double value) {
     return exp(value);
 }
+
+double reals_log(double value) {
+    return log(value);
+}
+
+double reals_sqrt(double value) {
+    return sqrt(value);
+}
